@@ -1,0 +1,33 @@
+MetaLib V2  ·  Portföy çekimleri
+
+Flutter 3.29.3 ile yerel örnek veriler üzerinden üretilen ekranlar. Gerçek bir telefon veya iOS simülatörü kullanılmadı. Üst ve alt sistem çubukları test çerçevesinde çizildi. Kapaklardaki cihaz çerçeveleri sunum içindir.
+11 ekran görüntüsü, 1170 × 2532 piksel, WebP.
+Tam tur 1080 × 2338 piksel, 30 kare/sn, H.264 MP4, sessiz. Geçişler Flutter uygulamasında çizildi. Durağan ekranların gösterim süreleri okumayı kolaylaştırmak için ayarlandı.
+Kısa videolar aynı turdan kesilmiş 720 × 1558 piksel sürümlerdir.
+
+Yazı tipleri
+Inter • https://fonts.google.com/specimen/Inter • SIL Open Font License • Ağırlıklar Latin harfleri için alt kümelere ayrıldı.
+Roboto • Flutter SDK • Apache License 2.0
+Literata • https://fonts.google.com/specimen/Literata • SIL Open Font License • Latin alt kümesi.
+Yazı tipi lisansları proje içindeki portfolio_v2/assets/fonts dizinindedir.
+
+MetaLib V2
+Şubeler, adresler, saatler, doluluk ve ziyaret bilgileri bu çevrimdışı demo için kurgulanmıştır. Kütüphane görselleri temsilîdir. Kitapların şubelere dağılımı örnektir. Kitap tanıtım metinleri demo için yazılmıştır.
+
+Kitap kapakları ve sayfa sayıları
+Türkiye İş Bankası Kültür Yayınları
+Martin Eden — https://www.iskultur.com.tr/martin-eden.aspx
+İçimizdeki Şeytan — https://www.iskultur.com.tr/icimizdeki-seytan.aspx
+Beyaz Geceler — https://www.iskultur.com.tr/beyaz-geceler.aspx
+Kürk Mantolu Madonna — https://www.iskultur.com.tr/kurk-mantolu-madonna.aspx
+Kuyucaklı Yusuf — https://www.iskultur.com.tr/kuyucakli-yusuf.aspx
+Suç ve Ceza — https://www.iskultur.com.tr/suc-ve-ceza.aspx
+
+Kütüphane fotoğrafları
+Unsplash • https://unsplash.com/license
+Moda Kütüphanesi — https://images.unsplash.com/photo-1524995997946-a1c2e315a42f
+Yeldeğirmeni Kitaplığı — https://images.unsplash.com/photo-1481627834876-b7833e8f5570
+Koşuyolu Kitaplığı — https://images.unsplash.com/photo-1568667256549-094345857637
+Kalamış Kitaplığı — https://images.unsplash.com/photo-1521587760476-6c12a4b040da
+Caddebostan Kitaplığı — https://images.unsplash.com/photo-1507842217343-583bb7270b66
+Göztepe Kütüphanesi — https://images.unsplash.com/photo-1535905557558-afc4877a26fc

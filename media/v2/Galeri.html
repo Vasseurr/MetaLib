@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e5f0ea">
+<title>MetaLib V2 · Uygulama turu ve ekranlar</title>
+<style>
+:root{--ink:#133c34;--accent:#0C5344;--tint:#e5f0ea;--mark:#FFBD58;--line:#1a27391d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fff}
+a,button{cursor:pointer;color:inherit;text-decoration:none;touch-action:manipulation}
+button{font:inherit;border:none;padding:0;background:none}
+a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+svg{display:block;flex:none}
+.wrap{width:min(1152px,91%);margin:auto}
+header,nav,footer,.logo,.actions,.button,.section-heading,.caption,.resources,.section-heading a,.counter,.tool,.reader-head,.controls{display:flex;align-items:center}
+header,footer,.section-heading,.reader-head,.controls{justify-content:space-between}
+header{min-height:84px}
+.logo{gap:10px;color:var(--accent);font-size:24px;font-weight:800;letter-spacing:-.055em}
+.logo b{width:38px;height:38px;background:var(--accent);color:white;display:grid;place-items:center;border-radius:13px}
+.logo b{color:var(--mark)}.logo b svg{width:24px;height:24px}
+.version{font-weight:700;font-size:11px;letter-spacing:.03em;padding:3px 8px;border-radius:8px;background:var(--tint)}
+nav,.resources{gap:26px}
+nav,.resources,.section-heading a{font-size:14px;font-weight:600}
+nav a:hover,.resources a:hover,.section-heading a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:5px}
+.hero{border-radius:32px;background:var(--tint);display:grid;grid-template-columns:1.15fr 1fr;isolation:isolate;overflow:hidden;position:relative;align-items:center}
+.copy{padding:52px 0 52px clamp(26px,5.2vw,74px);z-index:1}
+.eyebrow:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--mark);margin-right:9px;vertical-align:1px}.eyebrow{font-size:13px;letter-spacing:.095em;text-transform:uppercase;color:var(--accent);font-weight:750}
+h1,h2,p{margin:0}
+h1{font-family:Georgia,serif;font-size:clamp(42px,5.3vw,74px);letter-spacing:-.058em;line-height:1.03;font-weight:600;margin:16px 0 22px;text-wrap:balance;overflow-wrap:anywhere}
+p{font-size:clamp(16px,1.45vw,19px);line-height:1.58;max-width:43ch;opacity:.86}
+.actions{gap:14px;flex-wrap:wrap;margin-top:30px}
+.button{padding:0 21px;gap:10px;min-height:49px;font-size:15px;font-weight:650;border-radius:24px;background:white;color:var(--accent);transition:transform .18s}
+.button:hover{transform:translateY(-2px)}
+.primary{background:var(--accent);color:white}
+.primary[aria-pressed=false] .pause,.primary[aria-pressed=true] .play{display:none}
+#time{font-variant-numeric:tabular-nums;font-size:13px;opacity:.84}
+.stage{position:relative;display:grid;place-items:center;min-width:0;padding:34px 0;isolation:isolate}
+.stage:before,.stage:after{position:absolute;content:"";width:83%;aspect-ratio:1;border-radius:50%;z-index:-1;background:#fff6}
+.stage:after{background:none;border:2px solid var(--mark);width:104%;opacity:.6}
+video{background:#101218;display:block;width:auto;max-width:92%;height:auto;max-height:clamp(410px,64vh,610px);border-radius:27px;box-shadow:0 0 0 5px #121617,0 19px 41px #1a283733;aspect-ratio:390/844;object-fit:contain}
+video:fullscreen{max-height:100%;max-width:100%;width:100%;height:100%;box-shadow:none;border:0;border-radius:0}
+.wide{grid-template-columns:1fr 1.25fr}
+.wide video{border-radius:12px;box-shadow:0 8px 28px #0002}
+#ekranlar{padding:52px 0 64px;scroll-margin-top:12px}
+.section-heading{margin-bottom:24px;gap:12px}
+h2{font-size:clamp(24px,3.3vw,34px);letter-spacing:-.046em}
+.counter{gap:12px}
+.counter span{font-size:14px;background:var(--tint);color:var(--accent);font-weight:700;padding:4px 10px;border-radius:11px}
+.section-heading a{gap:7px;color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:34px clamp(16px,2vw,30px)}
+.shot{display:block;min-width:0;border-radius:20px}
+.picture{display:block;position:relative;border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 6px 17px #1725360c;transition:transform .22s,box-shadow .22s}
+.picture img{display:block;width:100%;height:auto;aspect-ratio:390/844;background:var(--tint)}
+.picture i{position:absolute;right:10px;top:10px;border-radius:50%;background:var(--accent);color:white;padding:10px;opacity:0;transition:opacity .18s}
+.shot:is(:hover,:focus-visible) .picture{transform:translateY(-5px);box-shadow:0 0 0 2px var(--accent),0 16px 24px #17253613}
+.shot:is(:hover,:focus-visible) i{opacity:1}
+.caption{padding:14px 0 0 2px;gap:9px;align-items:baseline;font-size:15px;font-weight:630;letter-spacing:-.02em}
+small{font-size:12px;letter-spacing:.025em;color:var(--accent);font-variant-numeric:tabular-nums}
+footer{gap:16px;border-top:1px solid var(--line);padding:27px 0 38px;color:var(--ink)}
+footer strong{font-size:16px;letter-spacing:-.03em}.resources{flex-wrap:wrap;gap:14px 22px}
+dialog{background:#0b0e13f7;color:white;border:0;max-width:none;max-height:none;width:100%;height:100%;padding:0;margin:0}
+dialog::backdrop{background:#161a21}
+dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding: max(10px,env(safe-area-inset-top)) 4% max(12px,env(safe-area-inset-bottom));gap:12px}
+html:has(dialog[open]){overflow:hidden}
+.reader-head,.controls{gap:12px;max-width:940px;width:100%;margin:auto}
+#caption{font-size:17px;font-weight:650;letter-spacing:-.015em}
+.tool{width:44px;height:44px;border-radius:50%;justify-content:center;background:#ffffff18;color:white;flex:none}
+.tool:hover{background:#ffffff38}
+.tool:focus-visible{outline-color:white}
+.controls{max-width:330px}
+#position{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+#viewer{display:flex;justify-content:center;align-items:center;min-height:0;touch-action:pan-y pinch-zoom}
+#large{display:block;width:auto;height:auto;max-height:100%;max-width:100%;object-fit:contain;border-radius:15px;user-select:none;-webkit-user-drag:none}
+#original{margin-left:auto}
+@media(max-width:940px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px}.actions{gap:9px}.button{padding:0 14px;gap:7px;font-size:14px}.copy{padding-left:30px}}
+@media(max-width:720px){
+ header{min-height:72px}.logo{font-size:21px;gap:7px}.logo b{width:34px;height:34px;border-radius:11px}nav{gap:13px;font-size:13px}nav a:last-child{display:none}
+ .hero,.wide{grid-template-columns:1fr;border-radius:24px}
+ .copy{padding:28px 23px 0}.eyebrow:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--mark);margin-right:9px;vertical-align:1px}.eyebrow{font-size:11px}h1{font-size:clamp(35px,8.5vw,49px);margin:11px 0 15px}p{font-size:15px;line-height:1.5;max-width:none}
+ .actions{margin-top:20px}.button{min-height:44px}.stage{padding:30px 0}.stage:before{width:75%}.stage:after{width:98%}video{max-height:min(62svh,490px)}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}.section-heading{margin-bottom:19px}.section-heading a{font-size:12px}.picture{border-radius:16px}.caption{padding:10px 0 0;font-size:13px;gap:6px}.caption small{font-size:11px}#ekranlar{padding:36px 0}.resources{font-size:13px}footer{align-items:start;flex-direction:column}
+}
+@media(max-width:370px){.version,nav a:first-child,.button.secondary{display:none}.copy{padding-inline:18px}.section-heading a{font-size:0}}
+@media(max-height:530px) and (orientation:landscape){#large{border-radius:9px}.reader-head,.controls{max-width:65vw}.controls{max-width:210px}dialog[open]{gap:5px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <a class="logo" href="#tur"><b><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6Zm0 0v14M5 9l4 1m6 0 4-1"/></svg></b> MetaLib<span class="version">V2</span></a>
+  <nav aria-label="Galeri"><a href="#tur">Video</a><a href="#ekranlar">Ekranlar</a><a href="credits.txt">Kaynaklar</a></nav>
+</header>
+<main class="wrap">
+ <section id="tur" class="hero">
+  <div class="copy">
+    <div class="eyebrow">Kütüphane ve okuma</div>
+    <h1>Moda’da bir okuma molası</h1>
+    <p>Moda Kütüphanesi örneğinde boş yer sayısına bak, ziyaretini başlat ve katalogda Sabahattin Ali’yi ara. Kürk Mantolu Madonna’yı okuma listene ekle.</p>
+    <div class="actions">
+      <button class="button primary" id="play" aria-pressed="false" aria-controls="film"><span class="play"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16l13-8L6 4Z"/></svg></span><span class="pause"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14m8-14v14"/></svg></span><span id="verb">Turu izle</span><span id="time"></span></button>
+      <a class="button secondary" href="#ekranlar">Ekranlar <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+    </div>
+  </div>
+  <div class="stage"><video id="film" playsinline preload="metadata" controls src="tour.mp4" poster="screens/01-Ana-Sayfa.webp" aria-label="MetaLib uygulama turu"><a href="tour.mp4">Videoyu aç</a></video></div>
+ </section>
+ <section id="ekranlar" aria-label="Ekran görüntüleri">
+  <div class="section-heading"><div class="counter"><h2>Ekranlar</h2><span>11</span></div><a href="tour.mp4" download>Videoyu indir <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></div>
+  <div class="grid"><a class="shot" href="screens/01-Ana-Sayfa.webp" aria-label="Ana sayfa ekranını büyüt">
+      <span class="picture"><img loading="lazy" width="1170" height="2532" src="screens/01-Ana-Sayfa.webp" alt="Ana sayfa"><i><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6m18 0V3h-6M3 15v6h6m6 0h6v-6"/></svg></i></span>
+      <span class="caption"><small>01</small> Ana sayfa</span>
+    </a>
+<a class="shot" href="screens/02-Kutuphaneler.webp" aria-label="Kütüphaneler ekranını büyüt">
+      <span class="picture"><img loading="lazy" width="1170" height="2532" src="screens/02-Kutuphaneler.webp" alt="Kütüphaneler"><i><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6m18 0V3h-6M3 15v6h6m6 0h6v-6"/></svg></i></span>
+      <span class="caption"><small>02</small> Kütüphaneler</span>
+    </a>
+<a class="shot" href="screens/03-Moda.webp" aria-label="Moda Kütüphanesi ekranını büyüt">
+      <span class="picture"><img loading="lazy" width="1170" height="2532" src="screens/03-Moda.webp" alt="Moda Kütüphanesi"><i><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6m18 0V3h-6M3 15v6h6m6 0h6v-6"/></svg></i></span>
+      <span class="caption"><small>03</small> Moda Kütüphanesi</span>
+    </a>
+<a class="shot" href="screens/04-Giris.webp" aria-label="Giriş onayı ekranını büyüt">
+      <span class="picture"><img loading="lazy" width="1170" height="2532" src="screens/04-Giris.webp" alt="Giriş onayı"><i><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6m18 0V3h-6M3 15v6h6m6 0h6v-6"/></svg></i></span>
+      <span class="caption"><small>04</small> Giriş onayı</span>
+    </a>
+<a class="shot" href="screens/05-Ziyaret.webp" aria-label="Aktif ziyaret ekranını büyüt">
+      <span class="picture"><img loading="lazy" width="1170" height="2532" src="screens/05-Ziyaret.webp" alt="Aktif ziyaret"><i><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6m18 0V3h-6M3 15v6h6m6 0h6v-6"/></svg></i></span>
+      <span class="caption"><small>05</small> Aktif ziyaret</span>
+    </a>
+<a class="shot" href="screens/06-Katalog.webp" aria-label="Kitap kataloğu ekranını büyüt">
+      <span class="picture"><img loading="lazy" width="1170" height="2532" src="screens/06-Katalog.webp" alt="Kitap kataloğu"><i><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6m18 0V3h-6M3 15v6h6m6 0h6v-6"/></svg></i></span>
+      <span class="caption"><small>06</small> Kitap kataloğu</span>
+    </a>
+<a class="shot" href="screens/07-Sabahattin-Ali.webp" aria-label="Sabahattin Ali ekranını büyüt">
+      <span class="picture"><img loading="lazy" width="1170" height="2532" src="screens/07-Sabahattin-Ali.webp" alt="Sabahattin Ali"><i><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6m18 0V3h-6M3 15v6h6m6 0h6v-6"/></svg></i></span>
+      <span class="caption"><small>07</small> Sabahattin Ali</span>
+    </a>
+<a class="shot" href="screens/08-Madonna.webp" aria-label="Kürk Mantolu Madonna ekranını büyüt">
+      <span class="picture"><img loading="lazy" width="1170" height="2532" src="screens/08-Madonna.webp" alt="Kürk Mantolu Madonna"><i><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6m18 0V3h-6M3 15v6h6m6 0h6v-6"/></svg></i></span>
+      <span class="caption"><small>08</small> Kürk Mantolu Madonna</span>
+    </a>
+<a class="shot" href="screens/09-Okuma-Listesi.webp" aria-label="Okuma listesi ekranını büyüt">
+      <span class="picture"><img loading="lazy" width="1170" height="2532" src="screens/09-Okuma-Listesi.webp" alt="Okuma listesi"><i><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6m18 0V3h-6M3 15v6h6m6 0h6v-6"/></svg></i></span>
+      <span class="caption"><small>09</small> Okuma listesi</span>
+    </a>
+<a class="shot" href="screens/10-Profil.webp" aria-label="Profil ekranını büyüt">
+      <span class="picture"><img loading="lazy" width="1170" height="2532" src="screens/10-Profil.webp" alt="Profil"><i><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6m18 0V3h-6M3 15v6h6m6 0h6v-6"/></svg></i></span>
+      <span class="caption"><small>10</small> Profil</span>
+    </a>
+<a class="shot" href="screens/11-Gecmis.webp" aria-label="Ziyaret geçmişi ekranını büyüt">
+      <span class="picture"><img loading="lazy" width="1170" height="2532" src="screens/11-Gecmis.webp" alt="Ziyaret geçmişi"><i><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6m18 0V3h-6M3 15v6h6m6 0h6v-6"/></svg></i></span>
+      <span class="caption"><small>11</small> Ziyaret geçmişi</span>
+    </a></div>
+ </section>
+</main>
+<footer class="wrap">
+  <strong>MetaLib · V2</strong>
+  <div class="resources"><a href="cover.webp">Yatay kapak</a><a href="portrait.webp">Dikey kapak</a><a href="preview.gif">Kısa tur (GIF)</a><a href="tour.mp4">Tam tur (MP4)</a><a href="clip-01.mp4">Bölüm 1</a><a href="clip-02.mp4">Bölüm 2</a><a href="clip-03.mp4">Bölüm 3</a><a href="credits.txt">Kaynaklar</a></div>
+</footer>
+<dialog id="lightbox" aria-labelledby="caption">
+ <div class="reader-head"><span id="caption" aria-live="polite"></span><a class="tool" id="original" target="_blank" rel="noopener" title="Özgün boyutta aç" aria-label="Özgün boyutta aç"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button id="close" class="tool" autofocus aria-label="Kapat"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+ <div id="viewer"><img id="large" draggable="false" alt=""></div>
+ <div class="controls"><button class="tool" id="prev" aria-label="Önceki ekran"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button><span id="position"></span><button class="tool" id="next" aria-label="Sonraki ekran"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button></div>
+</dialog>
+<script>
+(function(){
+ 'use strict';
+ const by=id=>document.getElementById(id);
+ const film=by('film'), play=by('play'), box=by('lightbox'),viewer=by('viewer');
+ function metadata(){
+   if(film.videoWidth && film.videoHeight){
+    film.style.aspectRatio=film.videoWidth+'/'+film.videoHeight;
+    by('tur').classList.toggle('wide',film.videoWidth>film.videoHeight);
+   }
+   if(!Number.isFinite(film.duration))return;
+   const s=Math.round(film.duration);
+   by('time').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+ }
+ film.addEventListener('loadedmetadata',metadata);
+ if(film.readyState>=1)metadata();
+ function syncPlayer(){
+   const active=!film.paused && !film.ended;
+   play.setAttribute('aria-pressed',String(active));
+   by('verb').textContent=active?'Duraklat':film.ended?'Tekrar izle':film.currentTime>0?'Devam et':'Turu izle';
+ }
+ for(const event of ['play','pause','ended'])film.addEventListener(event,syncPlayer);
+ play.addEventListener('click',()=>{
+    if(!film.paused){film.pause();return;}
+    film.play().catch(()=>{by('verb').textContent='Videoyu aç';location.href='tour.mp4';});
+    if(film.getBoundingClientRect().bottom>innerHeight)film.scrollIntoView({block:'center'});
+ });
+ const shots=Array.from(document.querySelectorAll('.shot'));
+ let index=0,start=null;
+ function show(n){
+   index=(n+shots.length)%shots.length;
+   const shot=shots[index],thumb=shot.querySelector('img');
+   by('large').src=thumb.src;
+   by('large').alt=by('caption').textContent=thumb.alt;
+   by('original').href=shot.href;
+   by('position').textContent=(index+1)+' / '+shots.length;
+ }
+ shots.forEach((a,i)=>a.addEventListener('click',e=>{
+   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!box.showModal)return;
+   e.preventDefault();
+   film.pause();show(i);box.showModal();
+ }));
+ by('next').onclick=()=>show(index+1);
+ by('prev').onclick=()=>show(index-1);
+ by('close').onclick=()=>box.close();
+ viewer.addEventListener('click',e=>{if(e.target===viewer)box.close()});
+ box.addEventListener('keydown',e=>{
+   if(e.altKey||e.metaKey||e.ctrlKey)return;
+   const to={ArrowLeft:index-1,ArrowRight:index+1,Home:0,End:shots.length-1};
+   if(Object.hasOwn(to,e.key)){e.preventDefault();show(to[e.key]);}
+   if(e.key==='Escape'){e.preventDefault();box.close();}
+ });
+ viewer.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
+ viewer.addEventListener('touchcancel',()=>{start=null},{passive:true});
+ viewer.addEventListener('touchend',e=>{
+   if(!start||e.touches.length)return;
+   const end=e.changedTouches[0],dx=end.clientX-start.clientX,dy=end.clientY-start.clientY;
+   start=null;
+   if(Math.abs(dx)>43&&Math.abs(dx)>1.35*Math.abs(dy))show(index+(dx<0?1:-1));
+ },{passive:true});
+})();
+</script>
+</body>
+</html>
